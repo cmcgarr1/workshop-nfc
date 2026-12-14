@@ -29,6 +29,8 @@ Scan an NFC tag → open the item record on your phone. Assign boxes to shelves,
    SUPABASE_URL              = https://xxxx.supabase.co   (project_db since 2026-08-22)
    SUPABASE_SERVICE_ROLE_KEY = sb_secret_...
    OWNER_USER_ID             = <auth user uuid whose inventory this is>
+   APP_PASSCODE              = <the passcode the login page asks for>
+   SESSION_SECRET            = <32+ random characters; signs the session cookie>
    ```
 4. Deploy — Vercel gives you a URL like `your-workshop.vercel.app`
 
