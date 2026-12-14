@@ -2,9 +2,10 @@ import { createContext, useContext } from 'react'
 import { useRouter } from 'next/router'
 import '../styles/globals.css'
 
-// Auth was removed when the backend merged into project_db (2026-08-22).
+// The gate is a passcode cookie checked server-side (lib/session.js); a page
+// that loads without it is bounced to /login by apiFetch on its first 401.
 // Pages still read `loggedIn` from this context to decide whether to show
-// edit controls; it is now always true.
+// edit controls; anyone who gets data back is signed in, so it stays true.
 const AUTH = { session: null, loggedIn: true }
 const AuthContext = createContext(AUTH)
 export function useAuth() {
